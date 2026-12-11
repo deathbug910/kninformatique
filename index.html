@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <title>KN INFORMATIQUE | PS4 Host</title>
+  <meta name="description" content="KN INFORMATIQUE PS4 host dashboard. Firmware selection, GoldHEN entries and compatibility information.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="KN INFORMATIQUE home">
+      <img src="logo.png" alt="KN Informatique logo">
+      <span class="brand-copy">
+        <strong>KN INFORMATIQUE</strong>
+        <small>IT SALES &amp; SERVICES</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#firmware">Firmware</a>
+      <a href="#goldhen">GoldHEN</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> PS4 HOST INTERFACE</div>
+      <h1>SELECT YOUR <span>FIRMWARE</span></h1>
+      <p class="hero-text">Choose an entry matching your console firmware. Keep your console version in mind before opening a host.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">KN INFORMATIQUE</span>
+        <span class="meta-chip">NEON BLUE EDITION</span>
+      </div>
+    </section>
+
+    <section class="panel" id="firmware">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / HOST MENU</p>
+          <h2>Firmware selection</h2>
+        </div>
+        <span class="section-tag">LOCAL HOST LINKS</span>
+      </div>
+      <div class="firmware-grid">
+        <a class="firmware-card featured" href="g2all/index.html">
+          <span class="card-label">MULTI FIRMWARE</span>
+          <strong>GoldHEN Multi FW</strong>
+          <span class="card-desc">Original host label: 5.05 and 7.00 to 14.02</span>
+          <span class="card-action">OPEN HOST <b>↗</b></span>
+        </a>
+        <a class="firmware-card" href="505/index.html">
+          <span class="card-label">FIRMWARE</span>
+          <strong>5.05 FW v2.5</strong>
+          <span class="card-desc">Dedicated 5.05 host entry</span>
+          <span class="card-action">OPEN HOST <b>↗</b></span>
+        </a>
+        <a class="firmware-card" href="672goldhen/index.html">
+          <span class="card-label">GOLDHEN</span>
+          <strong>6.72 FW GoldHEN</strong>
+          <span class="card-desc">GoldHEN host entry from the original project</span>
+          <span class="card-action">OPEN HOST <b>↗</b></span>
+        </a>
+        <a class="firmware-card" href="672/index.html">
+          <span class="card-label">FIRMWARE</span>
+          <strong>6.72 FW v3.0</strong>
+          <span class="card-desc">Dedicated 6.72 host entry</span>
+          <span class="card-action">OPEN HOST <b>↗</b></span>
+        </a>
+        <a class="firmware-card" href="900goldhen/index.html">
+          <span class="card-label">GOLDHEN</span>
+          <strong>9.00 FW GoldHEN</strong>
+          <span class="card-desc">GoldHEN host entry</span>
+          <span class="card-action">OPEN HOST <b>↗</b></span>
+        </a>
+        <a class="firmware-card" href="900v3/index.html">
+          <span class="card-label">FIRMWARE</span>
+          <strong>9.00 FW v3.0</strong>
+          <span class="card-desc">Dedicated 9.00 host entry</span>
+          <span class="card-action">OPEN HOST <b>↗</b></span>
+        </a>
+        <a class="firmware-card restore-card" href="restore/index.html">
+          <span class="card-label">MAINTENANCE</span>
+          <strong>Restore Host</strong>
+          <span class="card-desc">Restore host to the user's guide, as described by the original project</span>
+          <span class="card-action">OPEN RESTORE <b>↗</b></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel" id="goldhen">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / PAYLOAD AREA</p>
+          <h2>GoldHEN access</h2>
+        </div>
+        <span class="section-tag">PROJECT LINKS</span>
+      </div>
+      <div class="goldhen-box">
+        <div class="goldhen-mark">GH</div>
+        <div class="goldhen-copy">
+          <h3>GoldHEN host entries</h3>
+          <p>Use the firmware selection cards above to open the GoldHEN entries included in your original project. Compatibility labels below reflect the names and descriptions in the supplied homepage, not independent verification.</p>
+        </div>
+        <a class="outline-button" href="g2all/index.html">MULTI FW HOST <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="compatibility">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">03 / REFERENCE</p>
+          <h2>Firmware compatibility</h2>
+        </div>
+        <span class="section-tag">FROM ORIGINAL MENU</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Firmware / range</th><th>Original menu entry</th><th>Host path</th></tr></thead>
+          <tbody>
+            <tr><td>5.05</td><td>GoldHEN Multi FW; 5.05 v2.5</td><td><code>g2all/</code> · <code>505/</code></td></tr>
+            <tr><td>6.72</td><td>GoldHEN; v3.0</td><td><code>672goldhen/</code> · <code>672/</code></td></tr>
+            <tr><td>9.00</td><td>GoldHEN; v3.0</td><td><code>900goldhen/</code> · <code>900v3/</code></td></tr>
+            <tr><td>7.00–14.02</td><td>GoldHEN Multi FW (as labelled in original page)</td><td><code>g2all/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine-print">This table reproduces the firmware references present in the supplied original index.html. It does not certify that every firmware version or payload is currently working. Confirm compatibility with the contents of each host folder before use.</p>
+    </section>
+
+    <section class="panel" id="donations">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">04 / SUPPORT</p>
+          <h2>QR codes &amp; donations</h2>
+        </div>
+        <span class="section-tag">ORIGINAL PROJECT ASSETS</span>
+      </div>
+      <div class="qr-grid">
+        <div class="qr-card">
+          <h3>Bitcoin (BTC)</h3>
+          <img src="btc.jpg" alt="Bitcoin donation QR code" loading="lazy">
+          <p class="wallet">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</p>
+        </div>
+        <div class="qr-card">
+          <h3>Ethereum (ETH)</h3>
+          <img src="eth.jpg" alt="Ethereum donation QR code" loading="lazy">
+          <p class="wallet">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</p>
+        </div>
+      </div>
+      <p class="fine-print">The QR images and wallet addresses are retained from the original page. Verify the image files and wallet details before publishing or sending funds.</p>
+    </section>
+
+    <section class="contact-panel" id="contact">
+      <div>
+        <p class="section-kicker">05 / GET IN TOUCH</p>
+        <h2>KN <span>INFORMATIQUE</span></h2>
+        <p>IT SALES &amp; SERVICES</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-button" href="tel:+213668008377">Call 0668 00 83 77</a>
+        <a class="contact-button secondary" href="https://wa.me/213668008377" target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> KN INFORMATIQUE</span>
+    <span>PS4 HOST · BLUE NEON INTERFACE</span>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

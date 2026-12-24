@@ -1,7 +1,10 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# v2 - added top menu to offline cache
 
 CACHE: 
 ../img.jpg
+../index.html
+../logo.png
 ../style.css
 app2usb.bin
 backup.bin

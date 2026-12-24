@@ -6,13 +6,80 @@
   <meta name="theme-color" content="#050914">
   <title>KN INFORMATIQUE | PS4 Host</title>
   <meta name="description" content="KN INFORMATIQUE PS4 host dashboard. Firmware selection, GoldHEN entries and compatibility information.">
-  <link rel="stylesheet" href="style.css">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#02040a}
+body{color:#cfe6ff;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;overflow-x:hidden;
+ background:#02040a;background-image:linear-gradient(rgba(0,180,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.07) 1px,transparent 1px);background-size:44px 44px}
+a{color:inherit;text-decoration:none}
+.scanlines{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,transparent 1px,transparent 4px)}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:2px solid #00c8ff;background:#030712;box-shadow:0 0 24px rgba(0,200,255,.45)}
+.brand{display:flex;align-items:center}
+.brand img{height:44px;margin-right:12px}
+.brand strong{display:block;letter-spacing:3px;color:#fff}
+.brand small{display:block;letter-spacing:4px;font-size:10px;color:#00c8ff}
+.nav a{display:inline-block;margin-left:22px;padding:6px 0;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus{color:#00e5ff;border-bottom-color:#ff2bd6}
+main{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:70px 0 80px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:6px;color:#00e5ff}
+.pulse{display:inline-block;width:10px;height:10px;margin-right:12px;background:#ff2bd6;box-shadow:0 0 12px #ff2bd6;animation:blink 1.4s infinite}
+.mega{margin:22px 0 14px;font-family:Impact,"Arial Black","Segoe UI",sans-serif;font-weight:900;font-style:italic;line-height:.98;text-transform:uppercase;font-size:11vw;letter-spacing:1px}
+.mega span{display:block}
+.mega .kn{font-size:1.7em;color:#fff;text-shadow:-5px 0 #ff2bd6,5px 0 #00e5ff,0 0 40px rgba(0,200,255,.9);animation:glitch 4s infinite}
+.mega .info{color:#00d9ff;text-shadow:0 0 12px #00b7ff,0 0 45px #0066ff,0 6px 0 #042a66}
+@media (min-width:1000px){.mega{font-size:136px}}
+.hero-sub{font-size:22px;font-weight:800;letter-spacing:8px;text-transform:uppercase;color:#fff}
+.hero-text{max-width:620px;margin:18px auto 30px;color:#8fb3d9}
+.cta{display:inline-block;padding:16px 38px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:#02040a;background:#00e5ff;box-shadow:0 0 30px rgba(0,229,255,.8),8px 8px 0 #ff2bd6}
+.cta:hover,.cta:focus{background:#fff}
+.panel,.contact-panel{margin-bottom:46px;padding:30px;background:#050b18;border:1px solid #12406e;border-top:3px solid #00c8ff;box-shadow:0 0 34px rgba(0,120,255,.18)}
+.section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.section-kicker{font-size:12px;font-weight:700;letter-spacing:4px;color:#ff4fdc}
+h2{font-family:Impact,"Arial Black",sans-serif;font-style:italic;font-size:36px;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.section-tag{font-size:11px;letter-spacing:3px;color:#00c8ff;border:1px solid #00c8ff;padding:5px 12px}
+.firmware-grid{display:flex;flex-wrap:wrap;margin:-8px}
+.firmware-card{display:flex;flex-direction:column;flex:1 1 280px;margin:8px;padding:22px;min-height:180px;background:#081326;border:1px solid #15508a;border-left:5px solid #00c8ff;transition:transform .15s,box-shadow .15s}
+.firmware-card:hover,.firmware-card:focus{outline:none;transform:translateY(-6px);border-color:#00e5ff;box-shadow:0 0 30px rgba(0,229,255,.6),6px 6px 0 #ff2bd6}
+.featured{flex-basis:100%;background:linear-gradient(100deg,#0a2a5c,#081326 60%,#2a0a35);border-left-color:#ff2bd6}
+.card-label{font-size:11px;font-weight:700;letter-spacing:4px;color:#00e5ff}
+.firmware-card strong{margin:8px 0;font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase;color:#fff}
+.featured strong{font-size:36px}
+.card-desc{color:#8fb3d9;font-size:14px}
+.card-action{margin-top:auto;padding-top:18px;font-size:13px;font-weight:900;letter-spacing:4px;color:#00e5ff}
+.restore-card{border-left-color:#ffb300}
+.restore-card .card-label,.restore-card .card-action{color:#ffb300}
+.goldhen-box{display:flex;flex-wrap:wrap;align-items:center}
+.goldhen-mark{margin-right:24px;padding:16px 22px;font-size:34px;font-weight:900;font-style:italic;color:#ffd54a;border:3px solid #ffd54a;box-shadow:0 0 24px rgba(255,200,40,.5)}
+.goldhen-copy{flex:1 1 300px;margin:10px 24px 10px 0}
+.goldhen-copy h3{color:#fff;text-transform:uppercase;letter-spacing:2px}
+.goldhen-copy p{color:#8fb3d9;font-size:14px}
+.outline-button,.contact-button{display:inline-block;padding:13px 24px;font-weight:900;letter-spacing:2px;text-transform:uppercase;border:2px solid #00e5ff;color:#00e5ff}
+.outline-button:hover,.outline-button:focus,.contact-button:hover,.contact-button:focus{background:#00e5ff;color:#02040a}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#00e5ff;border-bottom:2px solid #00c8ff}
+th,td{padding:13px 10px}
+td{border-bottom:1px solid #12335a}
+code{color:#ff8ae6}
+.fine-print{margin-top:16px;font-size:12px;color:#6f8fb3}
+.contact-panel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.contact-panel h2 span{color:#00d9ff}
+.contact-button{margin:8px 0 8px 14px}
+.contact-button.secondary{border-color:#36f58a;color:#36f58a}
+.contact-button.secondary:hover,.contact-button.secondary:focus{background:#36f58a;color:#02040a}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:24px 5%;font-size:11px;letter-spacing:3px;color:#6f8fb3;border-top:1px solid #12406e}
+@media (max-width:600px){.nav{width:100%;margin-top:8px}.nav a{margin:0 16px 0 0}.panel,.contact-panel{padding:20px}.hero-sub{font-size:14px;letter-spacing:4px}.mega .kn{text-shadow:-3px 0 #ff2bd6,3px 0 #00e5ff}.contact-button{margin-left:0;margin-right:10px}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes glitch{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(-6px,1px) skewX(-8deg)}96%{transform:translate(5px,-1px) skewX(6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="./" aria-label="KN INFORMATIQUE home">
-      <img src="logo.png" alt="KN Informatique logo">
+      <img src="logo.png" alt="KN Informatique logo" onerror="this.style.display='none'">
       <span class="brand-copy">
         <strong>KN INFORMATIQUE</strong>
         <small>IT SALES &amp; SERVICES</small>
@@ -28,13 +95,11 @@
 
   <main>
     <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> PS4 HOST INTERFACE</div>
-      <h1>SELECT YOUR <span>FIRMWARE</span></h1>
-      <p class="hero-text">Choose an entry matching your console firmware. Keep your console version in mind before opening a host.</p>
-      <div class="hero-meta">
-        <span class="meta-chip">KN INFORMATIQUE</span>
-        <span class="meta-chip">NEON BLUE EDITION</span>
-      </div>
+      <div class="eyebrow"><span class="pulse"></span>PS4 HOST INTERFACE</div>
+      <h1 class="mega"><span class="kn">KN</span> <span class="info">INFORMATIQUE</span></h1>
+      <p class="hero-sub">Select your firmware</p>
+      <p class="hero-text">Check your console's firmware version, then pick the matching host.</p>
+      <a class="cta" href="#firmware">Enter host &#9660;</a>
     </section>
 
     <section class="panel" id="firmware">
@@ -49,7 +114,7 @@
         <a class="firmware-card featured" href="g2all/index.html">
           <span class="card-label">MULTI FIRMWARE</span>
           <strong>GoldHEN Multi FW</strong>
-          <span class="card-desc">Original host label: 5.05 and 7.00 to 14.02</span>
+          <span class="card-desc">Firmware 5.05 and 7.00 to 14.02</span>
           <span class="card-action">OPEN HOST <b>↗</b></span>
         </a>
         <a class="firmware-card" href="505/index.html">
@@ -61,7 +126,7 @@
         <a class="firmware-card" href="672goldhen/index.html">
           <span class="card-label">GOLDHEN</span>
           <strong>6.72 FW GoldHEN</strong>
-          <span class="card-desc">GoldHEN host entry from the original project</span>
+          <span class="card-desc">GoldHEN host entry</span>
           <span class="card-action">OPEN HOST <b>↗</b></span>
         </a>
         <a class="firmware-card" href="672/index.html">
@@ -85,7 +150,7 @@
         <a class="firmware-card restore-card" href="restore/index.html">
           <span class="card-label">MAINTENANCE</span>
           <strong>Restore Host</strong>
-          <span class="card-desc">Restore host to the user's guide, as described by the original project</span>
+          <span class="card-desc">Restore the host to the user's guide</span>
           <span class="card-action">OPEN RESTORE <b>↗</b></span>
         </a>
       </div>
@@ -103,7 +168,7 @@
         <div class="goldhen-mark">GH</div>
         <div class="goldhen-copy">
           <h3>GoldHEN host entries</h3>
-          <p>Use the firmware selection cards above to open the GoldHEN entries included in your original project. Compatibility labels below reflect the names and descriptions in the supplied homepage, not independent verification.</p>
+          <p>Use the firmware cards above to open a GoldHEN entry.</p>
         </div>
         <a class="outline-button" href="g2all/index.html">MULTI FW HOST <span>↗</span></a>
       </div>
@@ -115,48 +180,25 @@
           <p class="section-kicker">03 / REFERENCE</p>
           <h2>Firmware compatibility</h2>
         </div>
-        <span class="section-tag">FROM ORIGINAL MENU</span>
+        <span class="section-tag">HOST LIST</span>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Firmware / range</th><th>Original menu entry</th><th>Host path</th></tr></thead>
+          <thead><tr><th>Firmware / range</th><th>Menu entry</th><th>Host path</th></tr></thead>
           <tbody>
             <tr><td>5.05</td><td>GoldHEN Multi FW; 5.05 v2.5</td><td><code>g2all/</code> · <code>505/</code></td></tr>
             <tr><td>6.72</td><td>GoldHEN; v3.0</td><td><code>672goldhen/</code> · <code>672/</code></td></tr>
             <tr><td>9.00</td><td>GoldHEN; v3.0</td><td><code>900goldhen/</code> · <code>900v3/</code></td></tr>
-            <tr><td>7.00–14.02</td><td>GoldHEN Multi FW (as labelled in original page)</td><td><code>g2all/</code></td></tr>
+            <tr><td>7.00–14.02</td><td>GoldHEN Multi FW</td><td><code>g2all/</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="fine-print">This table reproduces the firmware references present in the supplied original index.html. It does not certify that every firmware version or payload is currently working. Confirm compatibility with the contents of each host folder before use.</p>
-    </section>
-
-    <section class="panel" id="donations">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">04 / SUPPORT</p>
-          <h2>QR codes &amp; donations</h2>
-        </div>
-        <span class="section-tag">ORIGINAL PROJECT ASSETS</span>
-      </div>
-      <div class="qr-grid">
-        <div class="qr-card">
-          <h3>Bitcoin (BTC)</h3>
-          <img src="btc.jpg" alt="Bitcoin donation QR code" loading="lazy">
-          <p class="wallet">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</p>
-        </div>
-        <div class="qr-card">
-          <h3>Ethereum (ETH)</h3>
-          <img src="eth.jpg" alt="Ethereum donation QR code" loading="lazy">
-          <p class="wallet">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</p>
-        </div>
-      </div>
-      <p class="fine-print">The QR images and wallet addresses are retained from the original page. Verify the image files and wallet details before publishing or sending funds.</p>
+      <p class="fine-print">Not every firmware or payload is guaranteed to work. Confirm your version before use.</p>
     </section>
 
     <section class="contact-panel" id="contact">
       <div>
-        <p class="section-kicker">05 / GET IN TOUCH</p>
+        <p class="section-kicker">04 / GET IN TOUCH</p>
         <h2>KN <span>INFORMATIQUE</span></h2>
         <p>IT SALES &amp; SERVICES</p>
       </div>
@@ -169,7 +211,7 @@
 
   <footer>
     <span>© <span id="year"></span> KN INFORMATIQUE</span>
-    <span>PS4 HOST · BLUE NEON INTERFACE</span>
+    <span>PS4 HOST · NEON BLUE EDITION</span>
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
